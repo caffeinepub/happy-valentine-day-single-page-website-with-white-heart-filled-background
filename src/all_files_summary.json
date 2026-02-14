@@ -1,0 +1,15 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no backend logic.",
+  "feature_evidence.json": "Feature-to-file mapping report describing Valentine’s Day landing page requirements and associated components.",
+  "frontend-file-summaries.txt": "Prewritten summaries of major frontend source files for build reference.",
+  "frontend/index.css": "Tailwind base theme variables and dark-mode overrides with color tokens but without heart animations (older styling set).",
+  "frontend/index.html": "HTML entry point loading Google Fonts and mounting the React app root.",
+  "frontend/src/App.tsx": "Main landing page component with animated heart layers, headline text, decorative hearts, and footer attribution.",
+  "frontend/src/hooks/useActor.ts": "React hook creating and managing a backend actor instance tied to Internet Identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity auth context provider and hook managing login, stored identity, and related state.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder module exported for future React Query hooks.",
+  "frontend/src/index.css": "Global Valentine-themed CSS including Tailwind variables, heart background layers, custom animations, and typography.",
+  "frontend/src/main.tsx": "React entry point setting up QueryClient, Internet Identity provider, global CSS, and rendering App.",
+  "frontend/tailwind.config.js": "Configures Tailwind with typography, container queries, animations, custom fonts, OKLCH-based color theme, and extended styling for a Valentine design.",
+  "project_state.json": "Defines project metadata and requirements for a Valentine’s Day landing page, including features, image assets, and state versioning."
+}

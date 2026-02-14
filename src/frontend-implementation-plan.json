@@ -1,0 +1,131 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Happy Valentine Day single-page landing with white heart-filled animated background",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a full-viewport white landing page with a repeated heart-filled background design.",
+      "acceptanceCriteria": [
+        "The page background is white (#FFFFFF or equivalent).",
+        "Hearts are visibly repeated across the page (e.g., pattern/confetti) and fill the overall design rather than being a single small decoration.",
+        "The design covers the full viewport without showing an unstyled default background."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render a single full-viewport landing layout (no multi-page navigation) with a dedicated background layer for the heart-filled design and centered content container."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Set global base styling to ensure white background and full-viewport coverage (html/body/#root) and add reusable CSS classes for the heart background layers."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Show the exact centered headline “Happy Valentine Day” using a decorative font and polished responsive typography.",
+      "acceptanceCriteria": [
+        "The page shows the exact text: \"Happy Valentine Day\" (same spelling and capitalization).",
+        "The headline uses a decorative/beautiful font (not the default system font) and is visually prominent (e.g., large size, strong contrast).",
+        "The layout is responsive: headline remains readable and centered on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Load a decorative headline font (e.g., via a hosted font stylesheet link) and set appropriate metadata so the app can use it for the headline."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add the exact headline text \"Happy Valentine Day\" centered and prominent, applying the decorative font and responsive sizing/spacing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define font-family variables/classes for the decorative headline font and complementary body font, ensuring typography remains polished and consistent."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply a consistent Valentine theme (reds/pinks, typography pairing, spacing, heart styling) without blue/purple dominance.",
+      "acceptanceCriteria": [
+        "The page uses a consistent palette and typography style throughout (headline, any subtext if present, and decorative elements).",
+        "Primary accents are Valentine-appropriate (e.g., reds/pinks/rose tones) and do not use blue/purple as the dominant theme.",
+        "Spacing and alignment feel intentional (no overlapping elements; consistent margins/padding)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Establish a coherent theme via CSS variables (background white, rose/red accents, text colors) and consistent spacing rules; avoid blue/purple as primary accents."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Align layout spacing and theme usage (accent colors, typography pairing) consistently across the single-page hero section and heart styling layers."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend theme tokens if needed to support the Valentine palette and typography utilities consistently across the page (keep dominant accents in reds/pinks, not blue/purple)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add subtle, performant heart animation with reduced-motion support.",
+      "acceptanceCriteria": [
+        "Hearts have a subtle animation that enhances the celebratory feel.",
+        "Animation does not significantly degrade performance on typical devices (no obvious stutter with the page idle).",
+        "Respect reduced motion preferences: if the user prefers reduced motion, animations are reduced or disabled."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Implement subtle CSS animations for heart layers (e.g., slow drifting/pulsing) using transform/background-position, and add a prefers-reduced-motion media query to reduce/disable motion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire animated heart layers into the page structure (e.g., separate background and overlay layers) to keep the animation subtle and performant."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add and reference generated heart-pattern and confetti images as static frontend assets (no backend).",
+      "acceptanceCriteria": [
+        "Generated image assets are placed under frontend/public/assets/generated and referenced directly by the UI.",
+        "The heart-filled background uses the generated asset(s) as part of the visual design."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/hearts-pattern.dim_2048x2048.png",
+          "operation": "create",
+          "description": "Add the generated seamless repeating heart pattern asset at frontend/public/assets/generated/hearts-pattern.dim_2048x2048.png for direct static use by the UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/hearts-confetti.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated heart confetti asset at frontend/public/assets/generated/hearts-confetti.dim_1024x1024.png for direct static use by the UI."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/hearts-pattern.dim_2048x2048.png and frontend/public/assets/generated/hearts-confetti.dim_1024x1024.png in CSS background layers (repeat pattern + optional overlay) to achieve the heart-filled design without backend routing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the page’s background/overlay layers use the generated static assets (pattern + confetti) as part of the heart-filled visual design."
+        }
+      ]
+    }
+  ]
+}

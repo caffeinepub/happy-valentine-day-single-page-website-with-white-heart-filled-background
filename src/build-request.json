@@ -1,0 +1,118 @@
+{
+  "kind": "build_request",
+  "title": "Happy Valentine Day single-page website with white heart-filled background",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page Valentine’s Day landing page with a white background and a heart-filled visual design that covers the full viewport.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "It must be the background white and full of hearts"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page background is white (#FFFFFF or equivalent).",
+        "Hearts are visibly repeated across the page (e.g., pattern/confetti) and fill the overall design rather than being a single small decoration.",
+        "The design covers the full viewport without showing an unstyled default background."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Display the exact headline text \"Happy Valentine Day\" prominently, centered, using a beautiful decorative font and polished typography.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "and must put Happy Valentine Day with a beautiful font"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page shows the exact text: \"Happy Valentine Day\" (same spelling and capitalization).",
+        "The headline uses a decorative/beautiful font (not the default system font) and is visually prominent (e.g., large size, strong contrast).",
+        "The layout is responsive: headline remains readable and centered on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Apply one coherent visual theme (colors, typography pairing, spacing, and heart styling) consistently across the page, avoiding blue/purple as dominant colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page uses a consistent palette and typography style throughout (headline, any subtext if present, and decorative elements).",
+        "Primary accents are Valentine-appropriate (e.g., reds/pinks/rose tones) and do not use blue/purple as the dominant theme.",
+        "Spacing and alignment feel intentional (no overlapping elements; consistent margins/padding)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a subtle animation effect to the hearts (e.g., gentle floating, drifting, or pulsing) while ensuring the page remains performant and accessible.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hearts have a subtle animation that enhances the celebratory feel.",
+        "Animation does not significantly degrade performance on typical devices (no obvious stutter with the page idle).",
+        "Respect reduced motion preferences: if the user prefers reduced motion, animations are reduced or disabled."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add generated static image assets for the heart pattern and use them directly from the frontend as static files (no backend routing).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "full of hearts"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated image assets are placed under frontend/public/assets/generated and referenced directly by the UI.",
+        "The heart-filled background uses the generated asset(s) as part of the visual design."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files in frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything under frontend/src/components/ui (compose them instead).",
+    "Keep the experience as a static single-page site; no authentication or user accounts are required for this request."
+  ],
+  "nonGoals": [
+    "Building multi-page navigation or routing.",
+    "Adding backend canister logic, persistent storage, or APIs.",
+    "Adding login (Internet Identity) or any third-party integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Seamless repeating heart pattern on transparent background (hearts-pattern.dim_2048x2048.png)",
+      "Small heart confetti set with varied heart shapes on transparent background (hearts-confetti.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Prefer English user-facing text"
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

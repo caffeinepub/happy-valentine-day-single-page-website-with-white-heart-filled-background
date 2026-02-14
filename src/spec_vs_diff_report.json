@@ -1,0 +1,65 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T08:42:42.880Z",
+  "summary": "The diff adds a single-page Valentine landing UI with a white background, repeated heart pattern/confetti layers, and the exact headline text centered in a decorative Google Font. However, required generated image assets are not shown as added under the required public path, reduced-motion handling for animations is not evidenced in the provided CSS snippets, and several unrequested/auth-related and backend files were introduced despite the request being a static page with no auth/backend needs.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Respect reduced motion preferences: if the user prefers reduced motion, animations are reduced or disabled.",
+      "reason": "Heart animations are present (drift/float/pulse), but the diff snippets do not show any @media (prefers-reduced-motion: reduce) handling or an equivalent mechanism to disable/reduce animations.",
+      "evidence": [
+        "frontend/src/index.css (truncated shows animations on .hearts-*-layer but no reduced-motion rule visible)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Generated image assets are placed under frontend/public/assets/generated and referenced directly by the UI.",
+      "reason": "CSS references /assets/generated/*.png, but the diff summary does not show the actual image files being added under frontend/public/assets/generated.",
+      "evidence": [
+        "frontend/src/index.css (references '/assets/generated/hearts-pattern.dim_2048x2048.png' and '/assets/generated/hearts-confetti.dim_1024x1024.png')"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend canister stub added even though backend logic/APIs were a stated non-goal for a static single-page site.",
+      "reason": "The request explicitly lists adding backend canister logic/APIs as non-goals; the diff introduces a backend file (even if empty).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity/authentication plumbing and actor hook behavior included despite 'no authentication or user accounts are required'.",
+      "reason": "The app wraps with InternetIdentityProvider and includes hooks that manage identity and authenticated/anonymous actors; this goes beyond a static landing page requirement.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Footer attribution link to caffeine.ai added (not requested).",
+      "reason": "BuildRequest does not ask for attribution/footer content or external links.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

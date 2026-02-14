@@ -1,0 +1,7 @@
+{
+  "frontend/index.html": "HTML entry point that loads Google Fonts (Great Vibes for the decorative headline and Playfair Display for body text) and sets up the page structure.",
+  "frontend/src/index.css": "Global styles with OKLCH Valentine-themed color system (reds/pinks), heart background layer animations (drift, float, pulse), typography definitions, and reduced-motion support.",
+  "frontend/src/App.tsx": "Main single-page Valentine's Day landing component with animated heart backgrounds, centered \"Happy Valentine Day\" headline in Great Vibes font, decorative heart icons, and footer with attribution.",
+  "frontend/src/hooks/useQueries.ts": "Minimal placeholder file for React Query hooks (empty as backend has no methods and this is a static page).",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Valentine color palette (rose/pink tones), custom font families (Great Vibes, Playfair Display), and Valentine-themed design tokens."
+}
